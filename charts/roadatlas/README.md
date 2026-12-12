@@ -25,6 +25,10 @@ against the migrated schema, so migrations must stay additive: add tables and
 columns first and remove or tighten them in a later release. For a release that
 cannot run next to the previous one, set `strategy: {type: Recreate}`. The node
 needs room for a second application pod during the switch (768Mi requested).
+After the stop signal the old pod keeps serving for `app.preStopSleepSeconds`
+(10) until the ingress has stopped routing to it, so the switch has no 502.
+The application reports ready only once its caches are warm, so the new pod
+takes traffic without a cold start.
 
 Validate with:
 

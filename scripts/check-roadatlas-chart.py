@@ -55,6 +55,8 @@ def main() -> None:
     # Zero-downtime deploys: the new pod is ready before the old one stops.
     assert deployment["spec"]["strategy"] == {"type": "RollingUpdate", "rollingUpdate": {"maxSurge": 1, "maxUnavailable": 0}}
     assert template["spec"]["automountServiceAccountToken"] is False
+    # No 502 at the switch: the old pod serves on while the ingress catches up.
+    assert template["spec"]["containers"][0]["lifecycle"]["preStop"]["exec"]["command"] == ["sleep", "10"]
 
     postgres_container = stateful_set["spec"]["template"]["spec"]["containers"][0]
     mounts = {mount["mountPath"] for mount in postgres_container["volumeMounts"]}

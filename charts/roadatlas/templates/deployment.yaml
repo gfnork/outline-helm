@@ -64,6 +64,14 @@ spec:
         - name: roadatlas
           image: {{ include "roadatlas.image" .Values.image | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- /* Keep serving for a moment after the stop signal: the ingress still
+                 sends requests until it has seen the pod leave, which otherwise
+                 ends in a 502 during each rolling deploy. Default here too
+                 because the image updater upgrades with --reuse-values. */}}
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", {{ (.Values.app.preStopSleepSeconds | default 10) | toString | quote }}]
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           envFrom:

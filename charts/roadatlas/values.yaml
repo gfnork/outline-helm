@@ -27,6 +27,9 @@ runtime:
 app:
   port: 3000
   terminationGracePeriodSeconds: 30
+  # Seconds the old pod keeps serving after the stop signal, until the ingress
+  # has stopped routing to it (must stay below terminationGracePeriodSeconds).
+  preStopSleepSeconds: 10
   resources:
     requests:
       cpu: 250m
