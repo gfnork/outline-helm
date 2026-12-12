@@ -298,6 +298,28 @@ entries:
   roadatlas:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-12T06:00:33.846690167Z"
+    description: Helm chart for the RoadAtlas road-trip planner
+    digest: 566928e50b30b07108d6b0269889444f600ffb2a68c8556b68288a7324e1e609
+    home: https://roadatlas.eu
+    keywords:
+    - travel
+    - roadtrip
+    - nextjs
+    kubeVersion: '>=1.28.0-0'
+    maintainers:
+    - email: qiong.wu@gfnork.de
+      name: Qiong Wu
+    name: roadatlas
+    sources:
+    - https://github.com/gfnork/roadatlas-modern
+    - https://github.com/gfnork/outline-helm
+    type: application
+    urls:
+    - https://github.com/gfnork/outline-helm/releases/download/roadatlas-0.1.2/roadatlas-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-12-12T04:46:08.041527068Z"
     description: Helm chart for the RoadAtlas road-trip planner
     digest: bd09fe4eadefcedef431b57a58c1f27303497c5ed494b9a587bb919fca040ba0
@@ -340,4 +362,4 @@ entries:
     urls:
     - https://github.com/gfnork/outline-helm/releases/download/roadatlas-0.1.0/roadatlas-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-12T04:46:08.041557544Z"
+generated: "2026-12-12T06:00:33.846737516Z"
