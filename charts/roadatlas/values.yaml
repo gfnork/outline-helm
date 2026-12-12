@@ -1,5 +1,13 @@
 replicaCount: 1
 
+# Deployment strategy. Empty means RollingUpdate with maxSurge 1 and
+# maxUnavailable 0: the new pod starts (and migrates) while the old one keeps
+# serving, and takes over once ready, so deploys cause no downtime. Database
+# migrations must therefore stay additive: add tables and columns first, remove
+# or tighten them in a later release. Set {type: Recreate} for a release that
+# cannot run next to the previous one.
+strategy: {}
+
 image:
   repository: ghcr.io/gfnork/roadatlas-modern
   tag: "0.1.0"

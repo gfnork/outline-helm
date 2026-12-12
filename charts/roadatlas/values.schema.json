@@ -3,6 +3,7 @@
   "type": "object",
   "required": ["hostname", "image", "runtime", "placeIndex", "postgresql"],
   "properties": {
+    "strategy": { "type": "object" },
     "replicaCount": { "type": "integer", "minimum": 1, "maximum": 1 },
     "hostname": { "type": "string", "minLength": 1 },
     "image": {

@@ -7,8 +7,12 @@ metadata:
     {{- include "roadatlas.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  {{- /* Rolling by default: the new pod must be ready before the old one stops, so
+         deploys cause no downtime. The default lives here, not only in values.yaml,
+         because the image updater upgrades with --reuse-values. */}}
+  {{- $strategy := .Values.strategy | default (dict "type" "RollingUpdate" "rollingUpdate" (dict "maxSurge" 1 "maxUnavailable" 0)) }}
   strategy:
-    type: Recreate
+    {{- toYaml $strategy | nindent 4 }}
   selector:
     matchLabels:
       {{- include "roadatlas.selectorLabels" . | nindent 6 }}

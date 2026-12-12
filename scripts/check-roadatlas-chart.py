@@ -52,7 +52,8 @@ def main() -> None:
         "path": "/srv/roadatlas-data/releases/test-release",
         "type": "Directory",
     }
-    assert deployment["spec"]["strategy"]["type"] == "Recreate"
+    # Zero-downtime deploys: the new pod is ready before the old one stops.
+    assert deployment["spec"]["strategy"] == {"type": "RollingUpdate", "rollingUpdate": {"maxSurge": 1, "maxUnavailable": 0}}
     assert template["spec"]["automountServiceAccountToken"] is False
 
     postgres_container = stateful_set["spec"]["template"]["spec"]["containers"][0]

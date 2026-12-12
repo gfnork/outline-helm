@@ -18,6 +18,14 @@ PVC deliberately mounts at that parent path. The PVC has Helm's `keep`
 resource policy. No scheduled database backup is included, so take a current
 `pg_dump` before deploying schema-changing application releases.
 
+Deploys roll without downtime: the new pod migrates and starts while the old
+one keeps serving, and takes over once its readiness check passes
+(`RollingUpdate`, `maxSurge: 1`, `maxUnavailable: 0`). The old pod briefly runs
+against the migrated schema, so migrations must stay additive: add tables and
+columns first and remove or tighten them in a later release. For a release that
+cannot run next to the previous one, set `strategy: {type: Recreate}`. The node
+needs room for a second application pod during the switch (768Mi requested).
+
 Validate with:
 
 ```sh
